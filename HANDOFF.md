@@ -7,7 +7,7 @@
 - 每張都有「實際案例」：網站卡片反面（`.case`）、`prompts/23條AI管理心法_指令範本.md`、圖卡 `images/cards/cardNN_case.jpg`
 - 圖卡：`images/cards/cardNN_front.jpg / _back.jpg / _case.jpg`
 - 公開 skill：`skills/`（checkbox-questions、project-workflow、project-deliverables、game-making-workflow、game-promo-and-publish、review-checklist）＋ `skills_zip/`
-- 製圖原始檔：`_source/`（card.html 版型 1080×1350、gen_NN.html、cases.py 案例資料、split.py 切插圖、shot.py／t.py Playwright 截圖）
+- 製圖原始檔：`docs/card_source.zip`，解壓即得（card.html 版型 1080×1350、gen_NN.html、cases.py 案例資料、split.py 切插圖、shot.py／t.py Playwright 截圖）
 - 插圖：`site/cNN.webp`、`pomu.webp`、`group.webp`、`download.webp`
 
 ## 下一步：改成「流程式」教學（Willie 已同意）
