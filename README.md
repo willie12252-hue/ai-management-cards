@@ -9,8 +9,8 @@
 | 資料夾 | 內容 |
 |---|---|
 | `prompts/` | 24 條心法的規則、踩雷故事、完整指令範本、實際案例（Claude、ChatGPT、Gemini 都能用） |
-| `skills/` | 6 個 Claude skill：勾選卡提問、檢討清單勾選、跨裝置專案、交付清單、做遊戲總管、遊戲宣傳上架 |
-| `skills_zip/` | 上面 6 個 skill 已壓縮好的 ZIP，可直接上傳到 Claude |
+| `skills/` | 8 個 Claude skill：勾選卡提問、檢討清單勾選、標配功能勾選、圖片先 AI 生圖、跨裝置專案、交付清單、做遊戲總管、遊戲宣傳上架 |
+| `skills_zip/` | 上面 8 個 skill 已壓縮好的 ZIP，可直接上傳到 Claude |
 | `docs/` | 安裝教學 |
 
 ## 照做事順序的 6 個階段
