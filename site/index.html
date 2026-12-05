@@ -77,6 +77,15 @@ button{font:inherit;cursor:pointer}
 .stg .sn{font-size:15px;font-weight:900;color:#160d33;background:var(--y);border-radius:8px;padding:2px 10px;flex:none}
 .stg h3{font-size:clamp(22px,2.6vw,28px);font-weight:900}
 .stg .sd{color:var(--mute);margin-top:8px;font-size:15px}
+
+.jump{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-top:16px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;min-height:40px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:0 14px;font-size:14px;white-space:nowrap}
+.jump a b{color:var(--y)}
+.jump a.on{background:var(--y);color:#160d33;border-color:var(--y);font-weight:700}.jump a.on b{color:#160d33}
+.stg{scroll-margin-top:72px}
+.totop{position:fixed;right:16px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--y);color:#160d33;font-size:22px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
 details.ac{border-bottom:1px solid var(--line)}
 details.ac summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:18px 4px;align-items:start}
 details.ac summary::-webkit-details-marker{display:none}
@@ -95,7 +104,7 @@ details.ac summary:hover .at{color:var(--y)}
   <h2>24 條心法，照做事的順序排</h2>
   <p class="sub">從開工前到收尾，分成 6 個階段。點標題展開，看踩雷故事、指令範本和實際案例。</p>
   <div class="bar"><div class="vt" role="tablist"><button data-v="a" class="on">文章</button><button data-v="c">卡片</button></div><button class="allbtn" id="all">全部展開</button></div>
-  <div id="vA"><div class="art2" id="art"></div></div>
+  <div id="vA"><nav class="jump" id="jump" aria-label="跳到階段"></nav><div class="art2" id="art"></div></div><button class="totop" id="totop" aria-label="回到頂端">↑</button>
   <div id="vC" hidden><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
 </div></section>
 
@@ -234,12 +243,17 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 grid();
 const caseH=f=>f.ex?`<div class="case"><div class="ct">實際案例</div><div class="cp">${f.ex.project}</div><p class="cb">${f.ex.before}</p>${f.ex.flow?`<ol class="fl">${f.ex.flow.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol>`:''}${f.ex.rounds?(()=>{let k=0;return f.ex.rounds.map(r=>`<span class="rd">${r.t}</span>`+r.qs.map(q=>{k++;return `<div class="qq"><div class="qn"><b>${k}</b>${q.q}<i>${q.m?'可複選':'單選'}</i>${q.ai?'<em>AI 依主題建議</em>':''}</div><div class="ops">${q.o.map((o,i)=>`<span class="op${q.p.includes(i)?' on':''}${o.startsWith('其他')?' other':''}">${o}${q.rec===i?'<sup>推薦</sup>':''}</span>`).join('')}</div></div>`}).join('')).join('')})():''}<p class="ca"><b>結果：</b>${f.ex.after}</p>${f.ex.tip?`<p class="tp"><b>小技巧：</b>${f.ex.tip}</p>`:''}</div>`:'';
 const copyFn=(btn,txt,node)=>async()=>{try{await navigator.clipboard.writeText(txt);btn.textContent='已複製 ✓'}catch(_){const r=document.createRange();r.selectNodeContents(node);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已選取，請按複製'}setTimeout(()=>btn.textContent='複製指令',2200)};
-$('#art').innerHTML=CATS.map((c,si)=>`<section class="stg"><div class="sh"><span class="sn">階段 ${si+1}</span><h3>${c}</h3></div><p class="sd">${DESC[si]}</p>${FREE.map((f,i)=>f.c!==si?'':`<details class="ac" data-i="${i}"><summary><span class="an">${f.n}</span><span class="at">${f.t}</span><span class="ic" aria-hidden="true">+</span><span class="ar">${f.rule}</span></summary><div class="ab"><span class="lbl">踩雷故事</span><p class="story">${f.story}</p><span class="lbl y">指令範本｜直接複製給 AI</span><div class="prompt">${f.p}</div><button class="copy">複製指令</button>${caseH(f)}<span class="lbl">怎麼用</span><ol class="steps">${f.how.map(h=>`<li>${h}</li>`).join('')}</ol><p class="why"><b>為什麼有效：</b>${f.why}</p></div></details>`).join('')}</section>`).join('');
+$('#jump').innerHTML=CATS.map((c,si)=>`<a href="#stg${si+1}" data-s="${si}"><b>${si+1}</b>${c}</a>`).join('');
+$('#art').innerHTML=CATS.map((c,si)=>`<section class="stg" id="stg${si+1}"><div class="sh"><span class="sn">階段 ${si+1}</span><h3>${c}</h3></div><p class="sd">${DESC[si]}</p>${FREE.map((f,i)=>f.c!==si?'':`<details class="ac" data-i="${i}"><summary><span class="an">${f.n}</span><span class="at">${f.t}</span><span class="ic" aria-hidden="true">+</span><span class="ar">${f.rule}</span></summary><div class="ab"><span class="lbl">踩雷故事</span><p class="story">${f.story}</p><span class="lbl y">指令範本｜直接複製給 AI</span><div class="prompt">${f.p}</div><button class="copy">複製指令</button>${caseH(f)}<span class="lbl">怎麼用</span><ol class="steps">${f.how.map(h=>`<li>${h}</li>`).join('')}</ol><p class="why"><b>為什麼有效：</b>${f.why}</p></div></details>`).join('')}</section>`).join('');
 document.querySelectorAll('#art details').forEach(d=>{const f=FREE[+d.dataset.i],b=d.querySelector('.copy');b.onclick=copyFn(b,f.p,d.querySelector('.prompt'))});
 const allB=$('#all');const dets=()=>[...document.querySelectorAll('#art details')];
 const syncAll=()=>{allB.textContent=dets().every(d=>d.open)?'全部收合':'全部展開'};
 allB.onclick=()=>{const o=!dets().every(d=>d.open);dets().forEach(d=>d.open=o);syncAll()};
 $('#art').addEventListener('toggle',syncAll,true);
+const tt=$('#totop'),secs=[...document.querySelectorAll('.stg')],jl=[...document.querySelectorAll('#jump a')];
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const onS=()=>{const vis=!$('#vA').hidden;tt.classList.toggle('on',vis&&scrollY>900);let k=-1;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<120)k=i});jl.forEach((a,i)=>{const on=i===k;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})}})};
+addEventListener('scroll',onS,{passive:true});
 document.querySelector('.vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.v==='a';document.querySelectorAll('.vt button').forEach(x=>x.classList.toggle('on',x===b));$('#vA').hidden=!a;$('#vC').hidden=a;allB.hidden=!a});
 let cur=0;const modal=$('#modal'),flip=$('#flip');
 function render(){const f=FREE[cur];flip.classList.remove('back');
