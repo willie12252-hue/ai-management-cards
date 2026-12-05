@@ -4,6 +4,8 @@
 
 ![心法 02 正面](images/cards/card02_front.jpg)
 
+線上版心法卡網站（可以翻面、一鍵複製指令）：**https://ai-management-cards.pages.dev**
+
 ## 裡面有什麼
 
 | 資料夾 | 內容 |
