@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 管理心法卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 普通人對普通人的實戰口吻，直接、好讀
+   IDEA: 一疊可以翻面的心法卡，像桌遊卡牌
+   PICTURE: 黏土怪獸拿著勾選卡，卡牌本身就是主角
+   COLOUR+TYPE: 學院深紫為底、亮黃強調、淡紫插畫底；Noto Sans TC 粗黑標題
+   LAYOUT: 首屏標題＋大插圖，下方 5 張免費卡，再下來 18 張待解鎖與留言領取 */
+:root{color-scheme:dark;--bg:#160d33;--bg2:#21154a;--ink:#f4f0ff;--mute:#b6a8ec;--line:rgba(203,188,255,.22);--y:#ffd23f;--p:#6a4cf0;--lav:#e9e0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(24px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.brand{font-weight:700;color:var(--mute);font-size:15px}
+.brand b{color:var(--y)}
+.hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.12;font-weight:900;margin-top:14px;text-wrap:balance}
+.nw{display:inline-block}
+.hero p.lead{margin-top:16px;font-size:17px;color:#ddd5ff;max-width:34em}
+.stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font-size:30px;color:var(--y);font-weight:900;line-height:1.1}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:var(--y);color:#160d33;font-weight:900;padding:14px 24px;border-radius:999px;text-decoration:none;min-height:48px}
+.art{border-radius:32px;background:var(--lav);overflow:hidden;aspect-ratio:1000/702}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="brand">MONSTER <b>AI</b> ACADEMY</div>
+    <h1><span class="nw">23 條 AI 管理心法，</span><span class="nw">讓 AI 照你的方式做事</span></h1>
+    <p class="lead">一個不會寫程式的普通人，用 AI 從手機做出 40 多個系統。這些規則都是實際踩過雷之後整理出來的，每張卡都附一段可以直接複製給 AI 的指令，全部免費公開。</p>
+    <div class="stats"><div><b>23</b>張心法</div><div><b>7</b>大類</div><div><b>全部</b>免費公開</div></div>
+    <a class="cta" href="#free">開始看心法 ↓</a> <a class="cta" style="background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px" href="#download">免費下載</a>
+  </div>
+  <div class="art"><img src="pomu.webp" alt="紫色黏土怪獸指著一張勾選卡"></div>
+</div></header>
+
+<style>
+.sec{padding:clamp(28px,4vw,56px) 0}
+.sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.2}
+.sec .sub{color:var(--mute);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:26px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile h3{font-size:16px}.tile .cat{display:block;margin:0}.tile .tx{padding:12px 14px 16px}}
+.tile{display:flex;flex-direction:column;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:0;color:var(--ink);overflow:hidden;transition:transform .2s}
+.tile:hover{transform:translateY(-4px)}
+.tile .pic{background:var(--lav);aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.tile .pic img{height:88%;width:auto;object-fit:contain}
+.tile .pic img.scene{height:100%;width:100%;object-fit:cover}
+.tile .tx{padding:16px 18px 20px}
+.tile .no{color:var(--y);font-weight:900;font-size:22px}
+.tile .cat{font-size:13px;color:var(--mute);margin-left:8px}
+.tile h3{font-size:19px;line-height:1.4;margin-top:4px;font-weight:700}
+.tile .open{margin-top:10px;font-size:14px;color:var(--y)}
+</style>
+<section class="sec" id="free"><div class="wrap">
+  <h2>23 張心法卡</h2>
+  <p class="sub">點卡片看正反面：正面是規則，反面是踩雷故事和指令範本。</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.dl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.dl .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dl .btns a{font-weight:900;text-decoration:none;padding:13px 22px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}
+.dl .b1{background:var(--y);color:#160d33}.dl .b2{border:1px solid var(--line);color:var(--ink)}
+.dl ul{margin:16px 0 0;padding-left:1.2em;color:#ddd5ff}.dl li{margin:6px 0}
+.howto{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:22px 24px}
+.howto h3{font-size:18px;font-weight:900;color:var(--y)}
+.howto ol{margin:10px 0 18px;padding-left:1.3em;color:#efeaff}.howto li{margin:6px 0}
+.howto ol:last-child{margin-bottom:0}
+.howto code{background:#0c0720;border-radius:6px;padding:1px 6px;font-size:14px}
+@media(max-width:760px){.dl .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec dl" id="download"><div class="wrap">
+  <div>
+    <img src="download.webp" alt="紫色怪獸抱著一疊卡片，旁邊是下載箭頭" style="width:180px;border-radius:20px;background:var(--lav);margin-bottom:16px;display:block"><h2>免費下載：指令範本＋skill</h2>
+    <p class="sub">全部檔案放在 GitHub，不用註冊也能下載。</p>
+    <ul><li>23 條心法的指令範本（Claude、ChatGPT、Gemini 都能用）</li><li>5 個可以匯入 Claude 的 skill（已壓縮好 ZIP）</li><li>23 張心法卡圖片（正面＋反面，可直接發 IG／Threads）</li></ul>
+    <div class="btns"><a class="b1" href="https://github.com/willie12252-hue/ai-management-cards/archive/refs/heads/main.zip">下載全部（ZIP）</a><a class="b2" href="https://github.com/willie12252-hue/ai-management-cards">到 GitHub 看內容</a></div>
+  </div>
+  <div class="howto">
+    <h3>指令範本怎麼用</h3>
+    <ol><li>打開 <code>prompts</code> 資料夾裡的指令範本檔</li><li>複製想用的指令，貼給 AI</li><li>常用的貼進 AI 的個人偏好設定，以後自動照做</li></ol>
+    <h3>skill 怎麼裝到 Claude</h3>
+    <ol><li>確認 Claude 設定裡已開啟「程式碼執行與檔案建立」</li><li>左側選單「Customize」→「Skills」→「＋」→「Create skill」→「Upload a skill」</li><li>選 <code>skills_zip</code> 裡的 ZIP 檔，例如 <code>checkbox-questions.zip</code></li></ol>
+  </div>
+</div></section>
+
+<style>
+.follow{background:var(--p)}
+.follow .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.follow h2{color:#fff}
+.follow p{margin-top:10px;color:#efeaff;max-width:36em}
+.follow a{background:var(--y);color:#160d33;font-weight:900;text-decoration:none;padding:15px 28px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 16px;font-size:14px}
+.chips button.on{background:var(--y);color:#160d33;border-color:var(--y);font-weight:700}
+@media(max-width:700px){.follow .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec follow"><div class="wrap">
+  <img src="group.webp" alt="五隻黏土怪獸一起揮手" style="width:min(360px,100%);border-radius:24px;background:var(--lav);grid-column:1/-1;justify-self:start"><div><h2>覺得有用，請追蹤支持</h2><p>這 23 張心法會持續更新，新的心法、AI 實作案例和工具都會先發在我的 FB。追蹤一下，留言告訴我你最想看哪一類。</p></div>
+  <a href="https://www.facebook.com/profile.php?id=61551041623807">到 FB 追蹤 黃威諭</a>
+</div></section>
+
+<style>
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>MONSTER AI ACADEMY｜AI 管理心法卡</span><span>千宇整合行銷有限公司</span></div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,6,26,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.stage{width:min(460px,100%);height:min(86vh,720px);perspective:1600px;position:relative}
+.flip{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;background:var(--bg);border:1px solid var(--line);padding:24px 24px 20px;display:flex;flex-direction:column;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.fh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);font-weight:700}
+.fh .chip{color:var(--y);border:1px solid rgba(255,210,63,.5);border-radius:999px;padding:3px 12px}
+.big{display:flex;gap:14px;align-items:center;margin-top:14px}
+.big .n{font-size:58px;font-weight:900;color:var(--y);line-height:.9}
+.big h3{font-size:24px;line-height:1.3;font-weight:900}
+.fpic{margin-top:16px;flex:1;min-height:150px;border-radius:20px;background:var(--lav);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.fpic img{height:92%;width:auto;max-width:100%;object-fit:contain}
+.fpic img.scene{height:100%;width:100%;object-fit:cover}
+.rule{margin-top:16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:14px 16px;display:flex;gap:12px}
+.tag{flex:none;align-self:flex-start;font-size:13px;font-weight:900;background:var(--y);color:#160d33;border-radius:8px;padding:2px 8px;margin-top:3px}
+.rule p{font-size:17px;font-weight:700;line-height:1.55}
+.lbl{display:inline-block;align-self:flex-start;font-size:13px;font-weight:900;color:#160d33;background:#cbbcff;border-radius:8px;padding:3px 10px;margin-top:16px}
+.lbl.y{background:var(--y)}
+.story{margin-top:8px;font-size:16px;color:#efeaff}
+.prompt{margin-top:8px;border-radius:16px;background:#0c0720;border:1px solid var(--p);padding:14px 16px;font-size:16px;line-height:1.65}
+.copy{margin-top:8px;align-self:flex-start;background:var(--p);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.steps{margin:8px 0 0;padding-left:1.3em;font-size:15px;color:#efeaff}
+.why{margin-top:14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.why b{color:var(--ink)}
+.ctrl{position:absolute;left:0;right:0;bottom:-58px;display:flex;justify-content:center;gap:10px}
+.ctrl button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 18px;font-weight:700}
+.ctrl .turn{background:var(--y);color:#160d33;border:0}
+.x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:22px}
+@media (orientation:landscape) and (min-width:900px){
+  .stage{width:min(960px,100%);height:min(78vh,640px);perspective:none}
+  .flip,.flip.back{transform:none;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .face{position:relative;inset:auto}.face.b{transform:none}
+  .ctrl .turn{display:none}
+}
+@media(max-height:620px) and (orientation:portrait){.stage{height:80vh}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="心法卡">
+  <div class="stage">
+    <button class="x" id="x" aria-label="關閉">×</button>
+    <div class="flip" id="flip"></div>
+    <div class="ctrl"><button id="prev">← 上一張</button><button class="turn" id="turn">翻面</button><button id="next">下一張 →</button></div>
+  </div>
+</div>
+
+<script>
+{
+const CATS=['讓 AI 來問你','全自動化，人只按同意','品質閘門，不收半成品','把經驗變成規則','成本與跨裝置管理','收尾檢討，正反立場＋市場對照','為自己量身打造'];
+const FREE=[{"n": "01", "c": 0, "img": "c01.webp", "t": "開工前，先叫 AI 問規格", "rule": "需求還模糊時，不要自己列清單，叫 AI 先問完再動手。", "story": "早期直接說「幫我做一個遊戲」，AI 自己猜了橫式、猜了風格，做完才發現方向全錯，整份重來。", "p": "開始做之前，先問我所有你需要知道的規格問題，一次問完。我回答後你再開始。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "先花 1 分鐘回答問題，省下整份重做的時間。", "scene": 1}, {"n": "02", "c": 0, "img": "pomu.webp", "t": "有選項就用勾選卡，不打字", "rule": "凡是有選項的問題，一律讓 AI 做成可以點選的勾選卡。", "story": "AI 列出 1、2、3 叫我回覆，用手機打字很慢，常常回錯號碼，來回好幾次才講清楚。", "p": "以後只要問我有選項的問題，一律用可以點選的選項卡呈現，並把你推薦的選項放第一個、標「推薦」。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "點選比打字快，AI 也不會誤解你的回答。", "scene": 1}, {"n": "03", "c": 0, "img": "c03.webp", "t": "技術選擇讓 AI 先評估，我只拍板", "rule": "技術問題不要問我開放題，AI 先比較、推薦，我只回答「好」或「不好」。", "story": "一開始被問「要用 Netlify 還是 Cloudflare？要不要 Supabase？」，這些我根本不懂，卻要我決定。", "p": "主機、資料庫、要不要放 GitHub 這類技術選擇，不用先問我。等我回答完規格，你自己評估後給我一個推薦方案和理由，我同意再做。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "不懂技術也能做決定，只要判斷理由合不合理。", "scene": 1}, {"n": "04", "c": 1, "img": "c04.webp", "t": "能自己操作的，就不要丟回給我", "rule": "AI 有工具能操作電腦或瀏覽器的步驟，問一次授權就自己做完。", "story": "AI 常說「請你打開某網站、點這裡、複製那個」，結果我還是得坐在電腦前。", "p": "只要是你能用工具操作電腦或瀏覽器完成的步驟，問我一次同意後就自己做，不要停下來叫我點。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "人可以離開電腦，用手機按同意就好。", "scene": 1}, {"n": "05", "c": 1, "img": "c05.webp", "t": "金鑰不貼在對話裡", "rule": "讓 AI 自己到後台複製金鑰，直接填進目的地的密鑰欄位，部署並測試，我只按同意。", "story": "要串 LINE、API 時，AI 叫我把金鑰複製貼進對話，既麻煩又不安全。", "p": "需要金鑰或密碼時，不要叫我貼進對話。請你用我已登入的瀏覽器，自己到來源頁面複製，直接填到部署平台的密鑰欄位，填完部署並測試給我看。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "金鑰不會留在對話紀錄裡，也省掉來回複製貼上。", "scene": 1}, {"n": "06", "c": 1, "img": "c06.webp", "t": "失敗就換備案，不要停", "rule": "事先定好備案，第一方案失敗自動切換，做完再回報用了哪個。", "story": "配音 API 一失敗，AI 就停下來問我怎麼辦，整個流程卡住。", "p": "如果這個方法失敗，請自動改用備案（例如：API 失敗就改用網頁版操作），不要停下來問我，完成後告訴我用了哪個方法。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "流程不會卡在你不在的時候。", "scene": 1}, {"n": "07", "c": 2, "img": "c07.webp", "t": "AI 自己覺得不夠好，就不准拿出來", "rule": "要 AI 先當自己的評審，達到它自己認可的水準才交件。", "story": "常收到「先給你看看」的半成品，我看了也只能說「不行，再改」，浪費一輪。", "p": "你自己覺得不夠好的東西，不要給我看。請先自我檢查並修正，直到你判斷已經是可以交給客戶的水準再給我。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "你只看成品，來回修改的次數會少很多。", "scene": 1}, {"n": "08", "c": 2, "img": "c08.webp", "t": "交件前先自我檢查", "rule": "每種成品都定一條可量化的自檢標準，AI 交件前自己跑一遍。", "story": "配音每句結尾都有「啪」的爆音、向量重繪跟原圖對不上，都是我聽了、看了才發現。", "p": "交件前請自我檢查：音訊有沒有爆音或雜音、圖像跟原稿相似度有沒有達到 99%。沒達標就自己修，修好再給我。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "有數字標準，AI 才知道什麼叫「做好」。", "scene": 1}, {"n": "09", "c": 2, "img": "c09.webp", "t": "一段一段給我看，不要整批做完", "rule": "圖先確認才進 3D，腳本確認才拍，樣片確認才做成品；每段做完先給我看。", "story": "一次叫 AI 生了好幾段動畫，第一段方向就錯，後面全部白做。", "p": "請分階段做：先給我測試圖確認，確認後再做第一段，第一段給我看過再做下一段。不要一次全部做完。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "方向錯了只損失一小段，不會整批重來。", "scene": 1}, {"n": "10", "c": 3, "img": "c10.webp", "t": "同一件事提醒第二次，就寫成 skill", "rule": "提醒 AI 第二次的事，當場叫它寫進 skill 或記憶，以後自動照做。", "story": "每做一款遊戲都要重講一次「要有小紅點錄影」「要有加到桌面教學」，講到第五次很煩。", "p": "這件事我已經講第二次了，請把它寫成固定規則（skill 或記憶），以後同類工作自動照做，不用我再提醒。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "經驗累積在 AI 裡，下次一開始就做對。", "scene": 1}, {"n": "11", "c": 3, "img": "c11.webp", "t": "交付清單與存放位置固定下來", "rule": "每個專案用同一份交付清單勾選要做的項目，成品一律存到同一個雲端資料夾。", "story": "專案做完，影片在電腦、圖在對話裡、文件在別的帳號，要用時找不到。", "p": "專案收尾時，請用勾選卡問我要哪些交付項目（影片、操作手冊、推廣圖、簡報、社群文案），成品全部存到雲端「專案名稱」資料夾。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "東西永遠在同一個地方，手機也找得到。", "scene": 1}, {"n": "12", "c": 3, "img": "c12.webp", "t": "用總管型 skill 串起小 skill", "rule": "做一個「總管」skill 定好順序和閘門，每一關再呼叫對應的小 skill。", "story": "skill 越寫越多，AI 不知道該先用哪個，流程常跳步。", "p": "請幫我做一個總管 skill：列出這類工作從頭到尾的關卡、每關要用哪個 skill、每關結束要我確認什麼才能進下一關。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "流程不跳步，新的工作也照同一套走。", "scene": 1}, {"n": "13", "c": 4, "img": "c13.webp", "t": "部署要批次，不要每改一次就上傳", "rule": "修改先累積在預覽版，我說「上傳」才一次部署到正式站。", "story": "部署平台每次部署都扣額度，改一個字就上傳一次，額度很快用完，最後整批搬家。", "p": "修改先放在預覽版，不要每改一次就部署。每個階段做完問我要不要上傳，我說「上傳」才發布正式版。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "省額度，也避免半成品被別人看到。", "scene": 1}, {"n": "14", "c": 4, "img": "c14.webp", "t": "對話太長就開新對話", "rule": "讓 AI 主動提醒換新對話，並把交接重點寫進專案的交接檔。", "story": "同一個對話聊太久，每次回覆都變慢、用量也燒得快。", "p": "對話變長時請主動提醒我開新對話，提醒前先把目前進度和下一步寫進專案的 HANDOFF.md。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "新對話一開始就知道做到哪，不用重講。", "scene": 1}, {"n": "15", "c": 4, "img": "c15.webp", "t": "專案進行中就放 GitHub＋交接檔", "rule": "專案一開始就放 GitHub，網站直接從 GitHub 部署，任何裝置都能接著做。", "story": "在家用 Mac 做到一半，到公司 Windows 接不下去，出門用手機更是什麼都碰不到。", "p": "這個專案一開始就建私人 GitHub repo，每個段落完成就推上去，並維護 HANDOFF.md 寫清楚做到哪、下一步是什麼。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "換電腦、換裝置都不會卡住。", "scene": 1}, {"n": "16", "c": 4, "img": "c16.webp", "t": "超過 10 分鐘的工作要有進度表", "rule": "預計超過 10 分鐘的工作，先列進度表，手機上就能追。", "story": "交代完大工作就出門，回來不知道 AI 做到哪裡、卡在哪裡。", "p": "這份工作如果會超過 10 分鐘，請先列出進度表，每完成一項就打勾，讓我在手機上看得到進度。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "不用守在旁邊，也知道進度。", "scene": 1}, {"n": "17", "c": 5, "img": "c17.webp", "t": "做完一定問：還能優化什麼、什麼可以刪", "rule": "每個成品收尾時，固定問三件事：哪裡可以優化、哪裡可以拿掉、哪裡可以簡化。", "story": "AI 交件時都說「完成了」，但功能常常太多、流程太長，自己沒問就不會發現。", "p": "請檢討這個成品：1. 哪些地方還可以優化？2. 哪些功能其實可以不要？3. 哪些流程可以簡化？每一點都說明原因和影響。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "AI 會主動挑自己的毛病，成品更精簡、更好用。", "scene": 1}, {"n": "18", "c": 5, "img": "c18.webp", "t": "要正反兩面的立場，我來判斷", "rule": "每個建議都要 AI 同時寫出支持和反對的理由，決定權留在自己手上。", "story": "只問「好不好」，AI 幾乎都說好；它的建議也常只講優點。", "p": "每一個建議請分別寫出「贊成的理由」和「反對的理由」，不要只說優點，最後由我判斷。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "看得到缺點，才不會被 AI 帶著走。", "scene": 1}, {"n": "19", "c": 5, "img": "c19.webp", "t": "搜尋市面案例來對照比較", "rule": "檢討時要 AI 上網找同類產品或案例，拿來跟自己的作品逐項比較。", "story": "自己關起門做，做完才發現市面上早有更好的做法，或者別人踩過的雷我又踩一次。", "p": "請上網搜尋市面上類似的產品或案例，找 3 到 5 個，跟我的作品逐項比較：功能、體驗、價格、優缺點，並註明資料來源。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "站在別人的經驗上，少走冤枉路。", "scene": 1}, {"n": "20", "c": 5, "img": "c20.webp", "t": "讓不同的 AI 互相辯論", "rule": "重要決定讓 Claude、ChatGPT、Gemini 各自提案、互相挑毛病，整理出共識和分歧再決定。", "story": "只問一家 AI，答案容易一面倒；同一題丟給不同 AI，常常得到完全不同的觀點。", "p": "這個決定請分別問 ChatGPT 和 Gemini 的看法，讓三方互相反駁，最後整理出「共識」和「仍有分歧的地方」給我選。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "多個角度看同一件事，決定更穩。", "scene": 1}, {"n": "21", "c": 6, "img": "c21.webp", "t": "參考市面範本，但加入自己的模式", "rule": "先拿一個市面範本做出原型，再加上只有自己需要的模式。", "story": "第一版原型照著市面上的 App 做，結果太像別人的產品，用起來沒有「自己的」感覺。", "p": "請參考這個 App 的畫面和功能做原型，但不要照抄。依照我的需求加入專屬模式，並列出哪些地方和原版不同、為什麼。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "有範本起步快，加上自己的模式才真的好用。", "scene": 1}, {"n": "22", "c": 6, "img": "c22.webp", "t": "把自己的真實資料接進來", "rule": "把自己的真實資料接進系統，讓 AI 依此出題、排課、提醒。", "story": "一般 App 的課程跟自己沒關係，學了用不到；真正要練的是自己工作會遇到的情境。", "p": "請把我的真實資料接進系統：老師每堂課的課後筆記（錯句、單字）、我的上課時間、我常用的工作情境。AI 依照這些自動出題、排練習，並在練習時間提醒我。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "內容跟你的生活有關，才會每天想用。", "scene": 1}, {"n": "23", "c": 6, "img": "c23.webp", "t": "先做給自己用，再複製成別人的客製版", "rule": "先做到自己每天真的會用，再複製一份改成別人的版本，最後才考慮上架。", "story": "一開始就想做成給所有人用的產品，需求太多、永遠做不完。", "p": "先以我一個人使用為前提做到完整。之後請規劃「複製成客製版」的方式：哪些設定要抽出來讓使用者自己改（名稱、課程內容、AI 金鑰），以及要上架販售還需要補哪些功能。", "how": ["把這段指令貼給 AI", "常用的話寫進 AI 的偏好設定或 skill，以後自動生效"], "why": "先證明自己用得到，再擴大給別人用。", "scene": 1}];
+const $=s=>document.querySelector(s);
+const pic=f=>`<img src="${f.img}" alt=""${f.scene?' class="scene"':''}>`;
+let view=FREE.map((f,i)=>i),filt=-1;
+function grid(){view=FREE.map((f,i)=>i).filter(i=>filt<0||FREE[i].c===filt);$('#grid').innerHTML=view.map(i=>{const f=FREE[i];return `<button class="tile" data-i="${i}"><div class="pic">${pic(f)}</div><div class="tx"><div><span class="no">${f.n}</span><span class="cat">${CATS[f.c]}</span></div><h3>${f.t}</h3><div class="open">點開看正反面 →</div></div></button>`}).join('')}
+$('#chips').innerHTML=['全部',...CATS].map((c,i)=>`<button data-c="${i-1}"${i?'':' class="on"'}>${c}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=+b.dataset.c;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));grid()});
+grid();
+let cur=0;const modal=$('#modal'),flip=$('#flip');
+function render(){const f=FREE[cur];flip.classList.remove('back');
+ flip.innerHTML=`<div class="face a"><div class="fh"><span>MONSTER AI ACADEMY</span><span class="chip">${CATS[f.c]}</span></div><div class="big"><div class="n">${f.n}</div><h3>${f.t}</h3></div><div class="fpic">${pic(f)}</div><div class="rule"><span class="tag">規則</span><p>${f.rule}</p></div></div>
+ <div class="face b"><div class="fh"><span>心法 ${f.n}</span><span class="chip">${CATS[f.c]}</span></div><div class="big"><h3>${f.t}</h3></div><span class="lbl">踩雷故事</span><p class="story">${f.story}</p><span class="lbl y">指令範本｜直接複製給 AI</span><div class="prompt" id="pt">${f.p}</div><button class="copy" id="cp">複製指令</button><span class="lbl">怎麼用</span><ol class="steps">${f.how.map(h=>`<li>${h}</li>`).join('')}</ol><p class="why"><b>為什麼有效：</b>${f.why}</p></div>`;
+ $('#cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(f.p);b.textContent='已複製 ✓'}catch(_){const r=document.createRange();r.selectNodeContents($('#pt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，請按複製'}setTimeout(()=>b.textContent='複製指令',2200)};}
+function open(i){cur=i;render();modal.classList.add('on');$('#turn').focus()}
+function close(){modal.classList.remove('on')}
+$('#grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(+t.dataset.i)});
+$('#turn').onclick=()=>flip.classList.toggle('back');
+$('#prev').onclick=()=>{const k=view.indexOf(cur);cur=view[(k+view.length-1)%view.length];render()};
+$('#next').onclick=()=>{const k=view.indexOf(cur);cur=view[(k+1)%view.length];render()};
+$('#x').onclick=close;
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+addEventListener('keydown',e=>{if(!modal.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key===' '){e.preventDefault();$('#turn').click()}});
+}
+</script>
+</body></html>
