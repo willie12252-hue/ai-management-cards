@@ -4,8 +4,7 @@
 
 ## 目前完成（2026-12-05）
 - 心法卡：網站 `site/index.html`（資料在 `const FREE=[...]`，每張有 n/c/img/t/rule/story/p/how/why/ex）
-- 每張都有「實際案例」：網站卡片反面（`.case`）、`prompts/23條AI管理心法_指令範本.md`、圖卡 `images/cards/cardNN_case.jpg`
-- 圖卡：`images/cards/cardNN_front.jpg / _back.jpg / _case.jpg`
+- 每張都有「實際案例」：網站卡片反面（`.case`）、`prompts/23條AI管理心法_指令範本.md`
 - 公開 skill：`skills/`（checkbox-questions、project-workflow、project-deliverables、game-making-workflow、game-promo-and-publish、review-checklist）＋ `skills_zip/`
 - 製圖原始檔：`docs/card_source.zip`，解壓即得（card.html 版型 1080×1350、gen_NN.html、cases.py 案例資料、split.py 切插圖、shot.py／t.py Playwright 截圖）
 - 插圖：`site/cNN.webp`、`pomu.webp`、`group.webp`、`download.webp`
@@ -21,9 +20,12 @@
 - `prompts/24條AI管理心法_指令範本.md` 已改成 6 階段、24 條、完整指令；README 已改成 6 階段
 - 產生腳本 build_article.py、prompts_full.py、gen_md.py 已放進 `docs/card_source.zip`
 
+## 2026-12-05 GitHub 不放圖卡（Willie 決定）
+- 已刪掉 `images/cards`，README 與網站下載區也拿掉「心法卡圖片」；圖卡之後要發社群再另外做
+- 完整指令以網站＋`prompts/24條AI管理心法_指令範本.md` 為準
+
 ## 還沒做
-1. `images/cards` 的圖卡還是舊編號（01–23）和舊的短指令，要依新編號重新產生 24 張正面、反面、案例頁（新卡也要做）。反面的指令很長，圖卡上放「規則＋精簡版指令＋完整版請看網站」
-2. 刪掉舊檔 `prompts/23條AI管理心法_指令範本.md`
+1. 舊檔 `prompts/23條AI管理心法_指令範本.md` 還在，Willie 還沒決定要不要刪
 
 ## 規則
 - 回覆繁體中文；有選項一律勾選卡；不加沒選的內容；自己覺得不夠好的不拿出來
